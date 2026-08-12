@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zekarias Assefa — Personal Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Outfit','sans-serif'],mono:['JetBrains Mono','monospace']}}}};
+</script>
+<style>
+#drawer-overlay { display:none; }
+#drawer-overlay.open { display:block; }
+#project-drawer { transform:translateX(100%); transition:transform .35s ease; }
+#project-drawer.open { transform:translateX(0); }
+html{scroll-behavior:smooth}
+.grid-bg{background-color:#0a0a0f;background-image:radial-gradient(circle at 2px 2px,rgba(34,211,238,.05) 1px,transparent 0);background-size:40px 40px}
+</style>
+</head>
+<body class="bg-[#0a0a0f] text-white min-h-screen grid-bg">
+<nav class="fixed top-0 w-full z-50 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/5 py-4 px-6">
+<div class="max-w-6xl mx-auto flex items-center justify-between">
+<a href="index.html" class="font-mono text-xl font-bold text-[#22d3ee]">ZA</a>
+<div class="hidden md:flex gap-8 font-display text-sm">
+<a href="index.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Home</a>
+<a href="skills.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Skills</a>
+<a href="projects.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Projects</a>
+<a href="contact.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Contact</a>
+</div>
+<div class="md:hidden flex gap-3 text-xs font-mono">
+<a href="index.html" class="text-gray-400">HOME</a><a href="skills.html" class="text-gray-400">SKILLS</a><a href="projects.html" class="text-gray-400">PROJECTS</a><a href="contact.html" class="text-gray-400">CONTACT</a>
+</div>
+</div>
+</nav>
+<main class="pt-20 pb-12 px-6 max-w-6xl mx-auto">
+<section class="min-h-[70vh] py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-6 mb-20">
+            <span class="font-mono text-lg text-[#22d3ee]">03.</span>
+            <h2 class="font-bold text-4xl md:text-5xl text-[#e2e8f0]">Featured Projects</h2>
+            <div class="flex-1 h-px bg-gradient-to-r from-[#22d3ee] to-transparent opacity-30"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid"></div>
+    </div>
+</section>
+
+<div id="drawer-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[99]" onclick="closeDrawer()"></div>
+<div id="project-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0f0f23] border-l border-white/10 z-[100] shadow-2xl p-8 overflow-y-auto">
+    <button onclick="closeDrawer()" class="mb-8 text-gray-400 hover:text-white flex items-center gap-2 font-mono text-sm tracking-widest">
+        <i data-lucide="arrow-right" class="w-5 h-5"></i> CLOSE
+    </button>
+    <div id="drawer-content"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const projects = [
+        {
+            title: "Student Portal",
+            desc: "PHP/MySQL CRUD system for managing Lideta Manufacturing College records.",
+            fullDetails: "Built for Lideta Manufacturing College, this portal handles student activity logs, secure authentication, and administrative data management with a focus on high-performance database queries.",
+            tech: ["PHP", "MySQL", "Tailwind"],
+            image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+        },
+        {
+            title: "Inventory System",
+            desc: "Database-driven solution for hardware and manufacturing resource tracking.",
+            fullDetails: "A robust inventory management tool that tracks manufacturing hardware in real-time. Features include stock alerts, historical data analysis, and secure user permissions.",
+            tech: ["PHP", "SQL", "Dashboard"],
+            image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600"
+        },
+        {
+            title: "Blog CMS",
+            desc: "Custom content management system with automated table initialization.",
+            fullDetails: "Intelligent CMS that auto-initializes DB schema. Features a clean editor, PDO security, image support, and responsive design for modern editorial workflows.",
+            tech: ["PHP", "PDO", "MySQL"],
+            image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600"
+        }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = ''; 
+
+    projects.forEach((proj) => {
+        const div = document.createElement('div');
+        div.className = 'card-glow group rounded-[2rem] bg-[#0f0f23]/70 border border-white/10 overflow-hidden flex flex-col p-2 cursor-pointer';
+        div.onclick = () => openDrawer(proj);
+        
+        div.innerHTML = `
+            <div class="h-52 overflow-hidden rounded-[1.5rem] relative">
+                <img src="${proj.image}" alt="${proj.title}" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent opacity-60"></div>
+            </div>
+            
+            <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-bold text-xl mb-3 text-[#e2e8f0]">${proj.title}</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">${proj.desc}</p>
+                
+                <div class="flex flex-wrap gap-2 mb-8">
+                    ${proj.tech.map(t => `<span class="text-[9px] px-2 py-1 rounded-md bg-[#22d3ee]/5 border border-[#22d3ee]/10 font-mono text-[#22d3ee]">${t}</span>`).join('')}
+                </div>
+                
+                <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-gray-600">Details</span>
+                    <span class="font-mono text-sm text-[#22d3ee] flex items-center gap-1 group/link">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4 transition-transform group-hover/link:translate-x-1"></i>
+                    </span>
+                </div>
+            </div>
+        `;
+        grid.appendChild(div);
+    });
+    lucide.createIcons();
+});
+
+function openDrawer(project) {
+    const content = document.getElementById('drawer-content');
+    content.innerHTML = `
+        <div class="rounded-2xl overflow-hidden mb-6 border border-white/10">
+            <img src="${project.image}" class="w-full h-48 object-cover">
+        </div>
+        <h2 class="text-3xl font-bold text-white mb-2">${project.title}</h2>
+        <div class="flex flex-wrap gap-2 mb-8">
+            ${project.tech.map(t => `<span class="text-[10px] px-3 py-1 rounded-full bg-[#22d3ee]/10 text-[#22d3ee] font-mono border border-[#22d3ee]/20">${t}</span>`).join('')}
+        </div>
+        
+        <div class="space-y-6">
+            <h4 class="text-[#22d3ee] font-mono text-sm uppercase tracking-wider">Project Overview</h4>
+            <p class="text-gray-400 leading-relaxed text-lg">
+                ${project.fullDetails}
+            </p>
+
+            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 mt-8">
+                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4 text-[#22d3ee]"></i> Technical Architecture
+                </h4>
+                <p class="text-gray-500 text-sm italic leading-relaxed">
+                    This project utilizes a structured database schema with optimized relational mapping and focuses on secure server-side logic.
+                </p>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('project-drawer').classList.add('open');
+    document.getElementById('drawer-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden'; 
+    lucide.createIcons();
+}
+
+function closeDrawer() {
+    document.getElementById('project-drawer').classList.remove('open');
+    document.getElementById('drawer-overlay').classList.remove('open');
+    document.body.style.overflow = ''; 
+}
+</script></main>
+<footer class="py-10 px-6 text-center border-t border-white/5 bg-[#0a0a0f]">
+<p class="font-mono text-xs" style="color:#334155;">© 2026 Zekarias Assefa — Built with HTML, CSS & JavaScript</p>
+<div class="flex justify-center gap-6 mt-4">
+<a href="https://github.com/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="GitHub"><i data-lucide="github" style="width:20px;height:20px;"></i></a>
+<a href="https://www.upwork.com/freelancers/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Upwork"><i data-lucide="briefcase" style="width:20px;height:20px;"></i></a>
+<a href="mailto:zekariasassefa@gmail.com" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Email"><i data-lucide="mail" style="width:20px;height:20px;"></i></a>
+</div>
+</footer>
+<script>if(window.lucide) lucide.createIcons();</script>
+</body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zekarias Assefa — Personal Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Outfit','sans-serif'],mono:['JetBrains Mono','monospace']}}}};
+</script>
+<style>
+html{scroll-behavior:smooth}
+.grid-bg{background-color:#0a0a0f;background-image:radial-gradient(circle at 2px 2px,rgba(34,211,238,.05) 1px,transparent 0);background-size:40px 40px}
+</style>
+</head>
+<body class="bg-[#0a0a0f] text-white min-h-screen grid-bg">
+<nav class="fixed top-0 w-full z-50 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/5 py-4 px-6">
+<div class="max-w-6xl mx-auto flex items-center justify-between">
+<a href="index.html" class="font-mono text-xl font-bold text-[#22d3ee]">ZA</a>
+<div class="hidden md:flex gap-8 font-display text-sm">
+<a href="index.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Home</a>
+<a href="skills.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Skills</a>
+<a href="projects.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Projects</a>
+<a href="contact.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Contact</a>
+</div>
+<div class="md:hidden flex gap-3 text-xs font-mono">
+<a href="index.html" class="text-gray-400">HOME</a><a href="skills.html" class="text-gray-400">SKILLS</a><a href="projects.html" class="text-gray-400">PROJECTS</a><a href="contact.html" class="text-gray-400">CONTACT</a>
+</div>
+</div>
+</nav>
+<main class="pt-20 pb-12 px-6 max-w-6xl mx-auto">
+<section class="min-h-[70vh] py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-6 mb-20">
+            <span class="font-mono text-lg" style="color: #22d3ee;">02.</span>
+            <h2 class="font-display font-bold text-4xl md:text-5xl" style="color: #e2e8f0;">Skills & Expertise</h2>
+            <div class="flex-1 h-px" style="background: linear-gradient(90deg, #22d3ee, transparent);"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="skills-grid">
+            <!-- Dynamic JS render -->
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    // Static skills data (preserve from config.php - PHP not parsed in .html)
+    const skills = [
+        {icon: 'code-2', color: '#22d3ee', cat: 'Backend', name: 'PHP', level: 90},
+        {icon: 'database', color: '#8b5cf6', cat: 'Database', name: 'MySQL/SQL', level: 85},
+        {icon: 'boxes', color: '#22d3ee', cat: 'Principles', name: 'OOP', level: 80},
+        {icon: 'layout', color: '#8b5cf6', cat: 'Frontend', name: 'HTML/CSS', level: 88},
+        {icon: 'git-branch', color: '#22d3ee', cat: 'Tools', name: 'Git', level: 70},
+        {icon: 'javascript', color: '#f59e0b', cat: 'Frontend', name: 'JS/jQuery', level: 75}
+    ];
+    
+    const grid = document.getElementById('skills-grid');
+    skills.forEach(skill => {
+        const div = document.createElement('div');
+        div.className = 'card-glow group p-8 rounded-3xl transition-all hover:-translate-y-2 bg-[#0f0f23]/50 border border-white/10';
+        div.innerHTML = `
+            <div class="flex justify-between items-start mb-6">
+                <i data-lucide="${skill['icon']}" class="w-8 h-8 shrink-0" style="color: ${skill['color']}"></i>
+                <span class="text-xs font-mono uppercase tracking-wider text-gray-500">${skill['cat']}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-4 group-hover:text-[#22d3ee] transition-colors">${skill['name']}</h3>
+            <div class="w-full bg-[#1a1a2e]/50 h-2 rounded-full overflow-hidden border border-white/10">
+                <div class="h-full bg-gradient-to-r from-transparent via-white to-transparent rounded-full skill-fill" style="width: ${skill['level']}%; background-color: ${skill['color']};"></div>
+            </div>
+            <div class="text-sm font-mono mt-3 text-gray-500">${skill['level']}% Proficiency</div>
+        `;
+        grid.appendChild(div);
+    });
+    
+    // Animate skill bars
+    setTimeout(() => {
+        document.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = bar.style.width;
+        });
+    }, 500);
+    
+    lucide.createIcons();
+});
+</script></main>
+<footer class="py-10 px-6 text-center border-t border-white/5 bg-[#0a0a0f]">
+<p class="font-mono text-xs" style="color:#334155;">© 2026 Zekarias Assefa — Built with HTML, CSS & JavaScript</p>
+<div class="flex justify-center gap-6 mt-4">
+<a href="https://github.com/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="GitHub"><i data-lucide="github" style="width:20px;height:20px;"></i></a>
+<a href="https://www.upwork.com/freelancers/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Upwork"><i data-lucide="briefcase" style="width:20px;height:20px;"></i></a>
+<a href="mailto:zekariasassefa@gmail.com" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Email"><i data-lucide="mail" style="width:20px;height:20px;"></i></a>
+</div>
+</footer>
+<script>if(window.lucide) lucide.createIcons();</script>
+</body></html>

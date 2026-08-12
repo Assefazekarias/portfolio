@@ -1,0 +1,79 @@
+<section class="min-h-[70vh] flex items-center justify-center text-center px-6 py-24">
+    <div class="relative z-10 max-w-4xl mx-auto">
+        <!-- Hero Orbs -->
+        <div class="orb absolute top-1/4 -right-40 w-80 h-80 rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, #22d3ee44, transparent);"></div>
+        <div class="orb-2 absolute bottom-1/4 -left-40 w-96 h-96 rounded-full opacity-10 blur-3xl" style="background: radial-gradient(circle, #8b5cf644, transparent);"></div>
+        
+        <div class="animate-in delay-1 mb-12 flex justify-center">
+            <img src="<?php echo $profile_pic; ?>" alt="<?php echo $name; ?>" class="profile-img w-32 h-32 md:w-48 md:h-48 shadow-2xl">
+        </div>
+        
+        <div class="animate-in delay-1 font-mono text-sm tracking-widest mb-8" style="color: #22d3ee;">
+            <span style="color: #475569;"><</span> <?php echo $role; ?> <span style="color: #475569;">/></span>
+        </div>
+        <h1 class="animate-in delay-2 font-display font-black text-5xl md:text-7xl leading-tight mb-6 glow-cyan" style="color: #e2e8f0;"><?php echo $name; ?></h1>
+        <p class="animate-in delay-3 font-display text-2xl md:text-3xl mb-8" style="color: #94a3b8;"><?php echo $college; ?></p>
+        <div class="animate-in delay-4 font-mono text-sm mb-12 cursor-blink" style="color: #64748b;">Web Dev • Data Admin • PHP/MySQL Specialist</div>
+        
+        <div class="animate-in delay-5 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="index.php?page=projects" class="btn-primary font-display font-bold text-base px-10 py-4 rounded-xl w-full sm:w-auto" style="background: linear-gradient(135deg, #22d3ee, #0ea5e9);">View Projects</a>
+            <a href="index.php?page=contact" class="font-display font-bold text-base px-10 py-4 rounded-xl border-2 border-white/20 hover:border-[#22d3ee] w-full sm:w-auto transition-all hover:bg-white/5">Get In Touch</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-6 mb-12">
+            <span class="font-mono text-lg" style="color: #22d3ee;">01.</span>
+            <div>
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-2" style="color: #e2e8f0;">About Me</h2>
+                <div class="h-px w-24" style="background: linear-gradient(90deg, #22d3ee, transparent);"></div>
+            </div>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-12 items-start">
+            <div class="lg:col-span-2 space-y-4 text-lg leading-relaxed max-w-3xl">
+                <p style="color: #94a3b8; margin-bottom: 6px;">
+                    Passionate student at <strong><?php echo $college; ?></strong> specializing in web development and data administration. 
+                    Building robust PHP applications, efficient MySQL databases, and solving real-world data challenges with clean code.
+                </p>
+                <p style="color: #94a3b8;">
+                    Experienced with 13th Gen i7 PC optimization, OOP principles, and full-stack development. 
+                    Currently available for freelance projects and internships.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 pt-8 border-t border-white/10">
+                    <div><span style="color: #22d3ee;">📧</span> <a href="mailto:<?php echo $email; ?>" class="hover:text-[#22d3ee]"><?php echo $email; ?></a></div>
+                    <div><span style="color: #22d3ee;">🌐</span> <a href="<?php echo $github; ?>" target="_blank" class="hover:text-[#22d3ee]">GitHub</a></div>
+                </div>
+            </div>
+            <div class="card-glow p-8 rounded-3xl text-center lg:sticky top-24 max-w-md mx-auto lg:mx-0" style="background: #0f0f23; border: 1px solid #1e293b;">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=300" alt="Tech Stack" class="w-24 h-24 mx-auto mb-6 rounded-2xl object-cover shadow-lg border border-white/10">
+                <h3 class="font-display text-2xl font-bold mb-6" style="color: #e2e8f0;">Tech Stack</h3>
+                <div class="space-y-3 text-gray-400 text-sm">
+                    <?php foreach ($skills as $skill): ?>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="<?php echo $skill['icon']; ?>" class="w-4 h-4 opacity-75" style="color: <?php echo $skill['color']; ?>;"></i>
+                        <span><?php echo $skill['name']; ?></span>
+                        <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-<?php echo $skill['color']; ?> to-transparent rounded-full skill-fill" style="width: <?php echo $skill['level']; ?>%; transition: width 2s ease-out;"></div>
+                        </div>
+                        <span class="font-mono text-xs opacity-75"><?php echo $skill['level']; ?>%</span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                    <h4 class="font-display font-bold text-lg mb-4" style="color: #e2e8f0;">Services</h4>
+                    <div class="text-gray-400 text-sm space-y-2">
+                        <div>• Web Development: Custom PHP & Tailwind solutions</div>
+                        <div>• Data Admin: MySQL database design and optimization</div>
+                        <div>• IT Support: System performance and hardware troubleshooting</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+lucide.createIcons();
+</script>

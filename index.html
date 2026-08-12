@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zekarias Assefa — Personal Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Outfit','sans-serif'],mono:['JetBrains Mono','monospace']}}}};
+</script>
+<style>
+html{scroll-behavior:smooth}
+.grid-bg{background-color:#0a0a0f;background-image:radial-gradient(circle at 2px 2px,rgba(34,211,238,.05) 1px,transparent 0);background-size:40px 40px}
+</style>
+</head>
+<body class="bg-[#0a0a0f] text-white min-h-screen grid-bg">
+<nav class="fixed top-0 w-full z-50 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/5 py-4 px-6">
+<div class="max-w-6xl mx-auto flex items-center justify-between">
+<a href="index.html" class="font-mono text-xl font-bold text-[#22d3ee]">ZA</a>
+<div class="hidden md:flex gap-8 font-display text-sm">
+<a href="index.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Home</a>
+<a href="skills.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Skills</a>
+<a href="projects.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Projects</a>
+<a href="contact.html" class="nav-link text-gray-400 hover:text-[#22d3ee]">Contact</a>
+</div>
+<div class="md:hidden flex gap-3 text-xs font-mono">
+<a href="index.html" class="text-gray-400">HOME</a><a href="skills.html" class="text-gray-400">SKILLS</a><a href="projects.html" class="text-gray-400">PROJECTS</a><a href="contact.html" class="text-gray-400">CONTACT</a>
+</div>
+</div>
+</nav>
+<main class="pt-20 pb-12 px-6 max-w-6xl mx-auto">
+<section class="min-h-[70vh] flex items-center justify-center text-center px-6 py-24">
+<div class="relative z-10 max-w-4xl mx-auto">
+<div class="orb absolute top-1/4 -right-40 w-80 h-80 rounded-full opacity-20 blur-3xl" style="background:radial-gradient(circle,#22d3ee44,transparent);"></div>
+<div class="orb-2 absolute bottom-1/4 -left-40 w-96 h-96 rounded-full opacity-10 blur-3xl" style="background:radial-gradient(circle,#8b5cf644,transparent);"></div>
+<div class="animate-in delay-1 mb-12 flex justify-center"><img src="profile.jpg" alt="Zekarias Assefa" class="profile-img w-32 h-32 md:w-48 md:h-48 shadow-2xl"></div>
+<div class="animate-in delay-1 font-mono text-sm tracking-widest mb-8" style="color:#22d3ee;"><span style="color:#475569;">&lt;</span> Web Developer &amp; Data Administrator <span style="color:#475569;">/&gt;</span></div>
+<h1 class="animate-in delay-2 font-display font-black text-5xl md:text-7xl leading-tight mb-6 glow-cyan" style="color:#e2e8f0;">Zekarias Assefa</h1>
+<p class="animate-in delay-3 font-display text-2xl md:text-3xl mb-8" style="color:#94a3b8;">Lideta Manufacturing College</p>
+<div class="animate-in delay-4 font-mono text-sm mb-12 cursor-blink" style="color:#64748b;">Web Dev • Data Admin • PHP/MySQL Specialist</div>
+<div class="animate-in delay-5 flex flex-col sm:flex-row gap-4 justify-center items-center">
+<a href="projects.html" class="btn-primary font-display font-bold text-base px-10 py-4 rounded-xl w-full sm:w-auto" style="background:linear-gradient(135deg,#22d3ee,#0ea5e9);">View Projects</a>
+<a href="contact.html" class="font-display font-bold text-base px-10 py-4 rounded-xl border-2 border-white/20 hover:border-[#22d3ee] w-full sm:w-auto transition-all hover:bg-white/5">Get In Touch</a>
+</div></div></section>
+<section id="about" class="py-16 px-6"><div class="max-w-5xl mx-auto">
+<div class="flex items-center gap-6 mb-12"><span class="font-mono text-lg" style="color:#22d3ee;">01.</span><div><h2 class="font-display font-bold text-4xl md:text-5xl mb-2" style="color:#e2e8f0;">About Me</h2><div class="h-px w-24" style="background:linear-gradient(90deg,#22d3ee,transparent);"></div></div></div>
+<div class="grid lg:grid-cols-3 gap-12 items-start">
+<div class="lg:col-span-2 space-y-4 text-lg leading-relaxed max-w-3xl">
+<p style="color:#94a3b8;margin-bottom:6px;">Passionate student at <strong>Lideta Manufacturing College</strong> specializing in web development and data administration. Building robust PHP applications, efficient MySQL databases, and solving real-world data challenges with clean code.</p>
+<p style="color:#94a3b8;">Experienced with 13th Gen i7 PC optimization, OOP principles, and full-stack development. Currently available for freelance projects and internships.</p>
+<div class="grid md:grid-cols-2 gap-6 pt-8 border-t border-white/10">
+<div><span style="color:#22d3ee;">📧</span> <a href="mailto:zekariasassefa@gmail.com" class="hover:text-[#22d3ee]">zekariasassefa@gmail.com</a></div>
+<div><span style="color:#22d3ee;">🌐</span> <a href="https://github.com/zekariasassefa" target="_blank" class="hover:text-[#22d3ee]">GitHub</a></div>
+</div></div>
+<div class="card-glow p-8 rounded-3xl text-center lg:sticky top-24 max-w-md mx-auto lg:mx-0" style="background:#0f0f23;border:1px solid #1e293b;">
+<img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=300" alt="Tech Stack" class="w-24 h-24 mx-auto mb-6 rounded-2xl object-cover shadow-lg border border-white/10">
+<h3 class="font-display text-2xl font-bold mb-6" style="color:#e2e8f0;">Tech Stack</h3>
+<div class="space-y-3 text-gray-400 text-sm">
+<div class="flex items-center gap-3"><i data-lucide="code-2" class="w-4 h-4" style="color:#22d3ee;"></i><span>PHP</span><div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full skill-fill" style="width:90%;background:#22d3ee;"></div></div><span class="font-mono text-xs">90%</span></div>
+<div class="flex items-center gap-3"><i data-lucide="database" class="w-4 h-4" style="color:#8b5cf6;"></i><span>MySQL/SQL</span><div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full skill-fill" style="width:85%;background:#8b5cf6;"></div></div><span class="font-mono text-xs">85%</span></div>
+<div class="flex items-center gap-3"><i data-lucide="boxes" class="w-4 h-4" style="color:#22d3ee;"></i><span>OOP</span><div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full skill-fill" style="width:80%;background:#22d3ee;"></div></div><span class="font-mono text-xs">80%</span></div>
+<div class="flex items-center gap-3"><i data-lucide="layout" class="w-4 h-4" style="color:#8b5cf6;"></i><span>HTML/CSS</span><div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full skill-fill" style="width:88%;background:#8b5cf6;"></div></div><span class="font-mono text-xs">88%</span></div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10 space-y-3"><h4 class="font-display font-bold text-lg mb-4" style="color:#e2e8f0;">Services</h4><div class="text-gray-400 text-sm space-y-2"><div>• Web Development: Custom PHP &amp; Tailwind solutions</div><div>• Data Admin: MySQL database design and optimization</div><div>• IT Support: System performance and hardware troubleshooting</div></div></div>
+</div></div></div></section>
+<script>lucide.createIcons();</script></main>
+<footer class="py-10 px-6 text-center border-t border-white/5 bg-[#0a0a0f]">
+<p class="font-mono text-xs" style="color:#334155;">© 2026 Zekarias Assefa — Built with HTML, CSS & JavaScript</p>
+<div class="flex justify-center gap-6 mt-4">
+<a href="https://github.com/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="GitHub"><i data-lucide="github" style="width:20px;height:20px;"></i></a>
+<a href="https://www.upwork.com/freelancers/zekariasassefa" target="_blank" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Upwork"><i data-lucide="briefcase" style="width:20px;height:20px;"></i></a>
+<a href="mailto:zekariasassefa@gmail.com" class="transition-colors hover:scale-110 inline-block" style="color:#475569;" aria-label="Email"><i data-lucide="mail" style="width:20px;height:20px;"></i></a>
+</div>
+</footer>
+<script>if(window.lucide) lucide.createIcons();</script>
+</body></html>
